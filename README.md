@@ -1,7 +1,7 @@
 # IOT4-ColdChainDoorMonitor
 
 Group 4 members:
-- Yohana Indah Nathania Br Sitohang (2406368946)
+- Yohana Indah Nathania Br Sihotang (2406368946)
 - Nayla Pramesti Adhina (2406368901)
 - Rafael Raditya Setyono (2406369040)
 - Muhammad Naufal Gilardino (2406450434)
