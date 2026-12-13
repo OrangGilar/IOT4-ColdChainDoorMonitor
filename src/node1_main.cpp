@@ -17,6 +17,7 @@ volatile bool sendDue = false;
 
 float gTemp = -127.0;
 bool gDoorOpen = false;
+bool tempSampled = false;
 
 void sendTimerCb(TimerHandle_t t) {
   sendDue = true;
@@ -26,8 +27,11 @@ void tempTask(void *p) {
   for (;;) {
     sensors.requestTemperatures();
     float t = sensors.getTempCByIndex(0);
+    if (t <= -100.0f) {
+      sensors.begin();
+    }
     xQueueSend(tempQ, &t, 0);
-    vTaskDelay(pdMS_TO_TICKS(2000));
+    vTaskDelay(pdMS_TO_TICKS(TEMP_READ_PERIOD_MS));
   }
 }
 
@@ -46,7 +50,7 @@ void doorTask(void *p) {
     } else {
       count = 0;
     }
-    vTaskDelay(pdMS_TO_TICKS(30));
+    vTaskDelay(pdMS_TO_TICKS(DOOR_DEBOUNCE_MS));
   }
 }
 
@@ -75,14 +79,21 @@ void loop() {
   float t;
   bool d;
   bool changed = false;
-  while (xQueueReceive(tempQ, &t, 0)) gTemp = t;
+  while (xQueueReceive(tempQ, &t, 0)) {
+    gTemp = t;
+    tempSampled = true;
+  }
   while (xQueueReceive(doorQ, &d, 0)) {
     gDoorOpen = d;
     changed = true;
   }
 
-  if (sendDue || changed) {
+  bool due = sendDue;
+  if (due) {
     sendDue = false;
+  }
+
+  if (tempSampled && (due || changed)) {
     char buf[32];
     snprintf(buf, sizeof(buf), "%d;%.2f;%d", NODE_ID, gTemp, gDoorOpen ? 1 : 0);
     mesh.sendBroadcast(String(buf));
