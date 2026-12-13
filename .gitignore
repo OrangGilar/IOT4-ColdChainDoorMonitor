@@ -1,0 +1,18 @@
+# PlatformIO
+.pio/
+.vscode/
+.pioenvs/
+.piolibdeps/
+*.bin
+*.elf
+*.map
+
+# Secrets (do not commit real WiFi / Blynk credentials)
+secrets.h
+**/secrets.h
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+*.swp
+*~
