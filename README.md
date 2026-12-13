@@ -65,6 +65,19 @@ To be continued
 
 ## 3. Testing and Evaluation
 
+### 3.1 Testing
+The system was tested step by step with 2 sensor nodes and 1 gateway. The full table of 13 tests is in [docs/test-results.md](docs/test-results.md).
+
+### 3.2 Result
+The sensor nodes send their data through the mesh and the gateway receives it. The gateway shows the temperatures and the status on the LCD, the LEDs, and in the Blynk app. When both temperatures were out of the safe range (about 30 C), the status was DANGER with the red LED on.
+
+![Blynk web dashboard](docs/screenshots/blynk-web-dashboard.png)
+![Blynk mobile app](docs/screenshots/blynk-mobile-app.png)
+![Gateway LCD and LEDs](docs/photos/full-system-danger-status.jpg)
+
+### 3.3 Evaluation
+The main data path works. Sensor Node 1 sometimes sends -127.00, so its probe connection must be checked again. Tests 7, 8, 10, 11, and 12 are still to be tested.
+
 
 ## 4. Conclusion
 The Cold-Chain & Door Monitor demonstrates a practical, affordable IoT solution for preventing spoilage of food, medicine, and other things in fridges, freezers, and cooler boxes. The system provides dependable local alerts alongside mobile monitoring and remote alarm silencing. Future enhancements could include battery power with ESP32 deep sleep for portable cooler boxes, SD-card/cloud historical logging for compliance audits, and PCB enclosure packaging for commercial market deployment.
