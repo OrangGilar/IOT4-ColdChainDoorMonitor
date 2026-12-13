@@ -1,18 +1,26 @@
 #include <Arduino.h>
+#include <painlessMesh.h>
 #include <OneWire.h>
 #include <DallasTemperature.h>
 #include "mesh_config.h"
 
 #define NODE_ID 2
 
+painlessMesh mesh;
 OneWire oneWire(PIN_TEMP);
 DallasTemperature sensors(&oneWire);
 
 QueueHandle_t tempQ;
 QueueHandle_t doorQ;
+TimerHandle_t sendTimer;
+volatile bool sendDue = false;
 
 float gTemp = -127.0;
 bool gDoorOpen = false;
+
+void sendTimerCb(TimerHandle_t t) {
+  sendDue = true;
+}
 
 void tempTask(void *p) {
   for (;;) {
@@ -47,8 +55,14 @@ void setup() {
   pinMode(PIN_DOOR, INPUT_PULLUP);
   sensors.begin();
 
+  mesh.setDebugMsgTypes(ERROR | STARTUP);
+  mesh.init(MESH_PREFIX, MESH_PASSWORD, MESH_PORT, WIFI_AP_STA, MESH_CHANNEL);
+  mesh.setContainsRoot(true);
+
   tempQ = xQueueCreate(5, sizeof(float));
   doorQ = xQueueCreate(5, sizeof(bool));
+  sendTimer = xTimerCreate("send", pdMS_TO_TICKS(SEND_PERIOD_MS), pdTRUE, 0, sendTimerCb);
+  xTimerStart(sendTimer, 0);
 
   xTaskCreatePinnedToCore(tempTask, "temp", 4096, NULL, 2, NULL, 0);
   xTaskCreatePinnedToCore(doorTask, "door", 4096, NULL, 2, NULL, 0);
@@ -56,8 +70,22 @@ void setup() {
 }
 
 void loop() {
+  mesh.update();
+
   float t;
   bool d;
+  bool changed = false;
   while (xQueueReceive(tempQ, &t, 0)) gTemp = t;
-  while (xQueueReceive(doorQ, &d, 0)) gDoorOpen = d;
+  while (xQueueReceive(doorQ, &d, 0)) {
+    gDoorOpen = d;
+    changed = true;
+  }
+
+  if (sendDue || changed) {
+    sendDue = false;
+    char buf[32];
+    snprintf(buf, sizeof(buf), "%d;%.2f;%d", NODE_ID, gTemp, gDoorOpen ? 1 : 0);
+    mesh.sendBroadcast(String(buf));
+    Serial.printf("TX: %s\n", buf);
+  }
 }
