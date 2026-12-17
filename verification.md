@@ -1,8 +1,7 @@
 # End-to-end verification log
 
 **Role 5:** Raul Fadila Bagus Sumaryada — Group IP-4  
-**Reported integration date:** 12 December 2026  
-**Source:** IOT_FinalProject(2).pdf, Sections 2.3 and 3.1–3.3.
+
 
 Results below are transcribed from the project report, not newly executed tests. No raw serial capture or photos were supplied.
 
