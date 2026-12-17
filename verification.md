@@ -30,7 +30,7 @@ Results below are transcribed from the project report, not newly executed tests.
 | T12 | During an active alarm, press Blynk V5 silence button | Buzzer stops; LCD shows M | PENDING |
 | T13 | Trigger warning/danger with Blynk online | Readings/status update and notification arrives | PENDING |
 
-**Summary:** 5 passed, 1 failed, 7 pending (13 total). Full end-to-end acceptance is not yet established.
+**Summary:** 5 passed, 1 failed, 5 pending (13 total). Full end-to-end acceptance is not yet established.
 
 ## Reported serial example
 
