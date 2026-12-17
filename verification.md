@@ -23,8 +23,8 @@ Results below are transcribed from the project report, not newly executed tests.
 | T04 | Read Node 1 at room temperature | Plausible room temperature | FAIL; -127.00 °C |
 | T05 | Move reed switch magnet | Door state received | PASS; OPEN shown |
 | T06 | Connect gateway to Blynk | Device online | PASS |
-| T07 | Open door for 10 s | WARNING, yellow LED, short beep | PENDING |
-| T08 | Keep door open for 20 s | DANGER, red LED, fast beep | PENDING |
+| T07 | Open door for 10 s | WARNING, yellow LED, short beep | PASS |
+| T08 | Keep door open for 20 s | DANGER, red LED, fast beep | PASS |
 | T09 | With doors closed, keep a valid temperature outside safe range for 20 s | WARNING then DANGER | PENDING |
 | T10 | Disconnect a previously reporting node for 20 s, with other conditions safe | WARNING | PENDING |
 | T11 | During an active alarm, press physical silence button | Buzzer stops; LCD shows M; LED remains active | PENDING |
